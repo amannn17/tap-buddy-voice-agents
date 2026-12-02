@@ -4,18 +4,22 @@ All figures are recomputed from the VocalLabs exports. Measures are defined in [
 
 ## Parent bot
 
-| Measure | R1 (19 Oct) | R2 (1 to 2 Nov) | R3 (11 Nov) | R4 (planned) |
-| --- | --- | --- | --- | --- |
-| Prompt | earlier version | parent-v2.4 | parent-v2.8 | parent-v2.9 |
-| Contacts (attempts) | 99 (99) | 100 (100) | 200 (285) | 200 |
-| Calling time | Noon | 6:30 PM | 6:28 PM, retry about 1 h later | 7:00 to 8:30 PM, retry next evening |
-| Answer rate | 69% | 73% | 62% (49.5% first attempt) | goal 80% |
-| Ended within 10 s, of answered | 26% | 8% | 10% | goal under 10% |
-| Ended at 11 to 20 s, of answered | 3% | 15% | 24% | track |
-| Listened through to the teach-back | not measured | 24 | 44 | |
-| Accurate teach-back | not measured | 0 of 24 | 0 of 44 | goal 5% (new definition) |
-| Agreed to act | not measured | 17 | 28 | |
-| Credits per answered call | 3.0 | 2.8 | 2.7 | |
+| Measure | R1 (19 Oct) | R2 (1 to 2 Nov) | R3 (11 Nov) | R4 (24 Nov) | R5 (planned) |
+| --- | --- | --- | --- | --- | --- |
+| Prompt | earlier version | parent-v2.4 | parent-v2.8 | parent-v2.9.2 (VocalLabs v1.30) | parent-v2.9.3 (proposed) |
+| Contacts (attempts) | 99 (99) | 100 (100) | 200 (285) | 200 (200), retry not yet run | 200 |
+| Calling time | Noon | 6:30 PM | 6:28 PM, retry about 1 h later | 7:04 to 7:59 PM at concurrency about 3; 63 calls at 9:35 to 9:43 PM at about 20 (unplanned) | 7:00 to 8:30 PM, retry next evening |
+| Answer rate | 69% | 73% | 62% (49.5% first attempt) | 64% (first attempt only; goal was 80%) | goal 75% |
+| Ended within 10 s, of answered | 26% | 8% | 10% | 4.7% | goal under 10% |
+| Ended at 11 to 20 s, of answered | 3% | 15% | 24% | 6.3% | track |
+| Identity confirmed, of answered | not measured | 40% | 53% | 67% (86 of 128) | |
+| Heard the core message, of contacts | not measured | 25% | 22.5% | 35% | goal 40% |
+| Listened through to the teach-back | not measured | 24 | 44 | 68 | |
+| Accurate teach-back | not measured | 0 of 24 | 0 of 44 | 29 of 68 (14.5% of contacts; new definition) | goal 5% of contacts |
+| Agreed to act | not measured | 17 | 28 | 44, plus 13 unclear | |
+| Technical breaks, of answered | not measured | about 5% | not measured | 3% (4) | goal under 10% |
+| Median answered call length | not measured | not measured | not measured | 85 s (97.5 s for calls reaching the commitment) | |
+| Credits per answered call | 3.0 | 2.8 | 2.7 | 3.1 (8.9 per agreement; R3: 12) | |
 
 ## Teacher bot
 
@@ -45,3 +49,7 @@ All figures are recomputed from the VocalLabs exports. Measures are defined in [
 - Teacher round 4 teach-back labels were checked by ear. All 4 "accurate" calls held up, and all 4 checked "wrong" calls (a04de66d, ffd34705, e9ed1be9, eae6cac6) were accurate. In ffd34705, speech recognition heard "chat" as "ChatGPT". Two "wrong" calls (db49f19e, 67977ec6) are still unchecked, so 8 is a floor: the count could reach 10, or 5% of contacts. Report both the export figure and the listened figure for round 4.
 - From teacher-v2.3, two definitions change (see the [CHANGELOG](../CHANGELOG.md)). Accurate teach-back uses a meaning-based rubric, so round 5 is compared with round 4 rescored under it, not with the export figure. Agreed to act means agreeing to send the photo, not to show the video, so it isn't comparable with rounds 3 and 4.
 - Teacher round 4 goals were answer rate 60%, ended within 10 s under 15%, core message 30% and accurate teach-back 6%. Round 4 met the answer-rate goal only. The agreement goal was set after round 4 and applies from round 5.
+- Parent round 4 counts come from the post-call fields, checked against the summaries. Identity confirmed uses Last Step 2 or more (86); 96 calls reached the opening (Last Step 1 or more).
+- Parent round 4 ran `parent-v2.9.2`, which kept v2.9's three changes and moved "automated call, being recorded" to after the awareness question. Hang-ups at 11 to 20 s fell from 24% to 6.3% and calls reaching the commitment rose from 29% to 45% of answered. The list and date also changed, so this is strong evidence for the new opening, not proof.
+- Parent round 4's 63 late calls (9:35 PM) did better than the 7 PM calls (71% answered against 61%), but they ran outside agreed hours at high concurrency, so the difference isn't a reason to call later.
+- The parent answer-rate goal is 75% from round 5 (it was 80% for round 4).

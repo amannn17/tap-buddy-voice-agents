@@ -1,6 +1,6 @@
 # Tap voice agents: version and campaign log
 
-Last updated: 19 Nov 2026
+Last updated: 2 Dec 2026
 
 ## Folder layout
 
@@ -21,7 +21,8 @@ Last updated: 19 Nov 2026
 | Parent | 1 | 19 Oct | earlier version | 99 (99) | Noon | — |
 | Parent | 2 | 1 to 2 Nov | parent-v2.4 | 100 (100) | 6:30 PM | — |
 | Parent | 3 | 11 Nov | parent-v2.8 | 200 (285) | 6:28 PM, retry about 1 h later | `claude-reports/2026-11-11_parent_round3_parent-v2.8.md` |
-| Parent | 4 | planned | parent-v2.9 | 200 | 7:00 to 8:30 PM, retry next evening | — |
+| Parent | 4 | 24 Nov | parent-v2.9.2 (VocalLabs agent Parent Bot v2, version v1.30) | 200 (200), retry not yet run | 7:04 to 7:59 PM, concurrency about 3; 63 calls at 9:35 to 9:43 PM, concurrency about 20 (outside the agreed window) | `claude-reports/2026-11-24_parent_round4_parent-v2.9.2.md` |
+| Parent | 5 | planned | parent-v2.9.3 (proposed) | 200 | 7:00 to 8:30 PM, retry next evening | — |
 | Teacher | 1 | 19 Oct | earlier version | 100 (102) | Noon, Monday | — |
 | Teacher | 2 | 1 to 2 Nov | parent-v2.4 (**wrong agent; not valid**) | 100 (100) | 6:30 PM | — |
 | Teacher | 3 | 3 Nov | teacher-v2.2-opt | 100 (100), same list as round 2 | 5:05 PM, concurrency 10, no retries | — |
@@ -37,7 +38,9 @@ Last updated: 19 Nov 2026
 | parent-v2.4 | 2 Nov | Fixed round 1 breakage: school variable, step order, opening order ("automated" after the purpose), listening break, teach-back of at most three items, no promises at the close | Round 2 (1 to 2 Nov); internal tests (3 Nov) | `prompts/parent/parent-v2.4.md` |
 | parent-v2.5 | proposed 3 Nov | When the call may end, fraud line, English UNKNOWN, busy or exams line | Not run separately; folded into later versions | — |
 | parent-v2.8 | before 11 Nov | Rule on when the call may end, holds, backchannels, turn blocks, variable check, SHORT VERSION, phone-and-remind commitment, exams line. Opening moved "automated call" to the first line | Round 3 (11 Nov) | `prompts/parent/parent-v2.8.md` |
-| parent-v2.9 | 12 Nov | Opening: school first, "automated" moved into Step 2. Main block shortened to about 20 s. Teach-back asks about the parent's own action. New post-call field definitions | Round 4 (planned, 7 PM) | `prompts/parent/parent-v2.9.md` |
+| parent-v2.9 | 12 Nov | Opening: school first, "automated" moved into Step 2. Main block shortened to about 20 s. Teach-back asks about the parent's own action. New post-call field definitions | Superseded by v2.9.2 before round 4 | `prompts/parent/parent-v2.9.md` |
+| parent-v2.9.2 | before 24 Nov | Keeps v2.9's three changes. "Automated call, being recorded" moved to a bridge line after the awareness question. No promises of contact: TEAM and UNKNOWN point to the child's teacher, BUSY gives a one-line reminder. "इस हफ़्ते का video आ चुका है" added; teach-back and commitment reworded around this week's video. Silence and holds get their own section | Round 4 (24 Nov), as VocalLabs agent version v1.30 | `prompts/parent/parent-v2.9.2.md` |
+| parent-v2.9.3 | proposed 2 Dec | Remove the pause rule that conflicts with the one-turn main block; Devanagari only; confirm-and-ask-who in one breath; reworded teach-back; firmer 3 s awareness silence rule | Not built yet | — |
 
 ### Teacher bot
 
@@ -64,20 +67,31 @@ These keep rounds comparable. If a definition changes, note it here.
 - **Core message heard:** contacts who heard the full routine (or, for teachers, the RAPID SUMMARY) ÷ contacts dialled.
 - **Accurate teach-back:** accurate first answers ÷ contacts dialled.
   - Parent, up to v2.8: all three of the child's steps (video, activity, photo).
-  - Parent, from v2.9: the parent's own action (give the phone, remind or encourage). **Not comparable with earlier rounds.**
+  - Parent, from v2.9: the parent's own action (give the phone, remind or encourage). **Not comparable with earlier rounds.** v2.9.2 rewords the question around this week's video but keeps the definition.
   - Teacher, up to round 4: video shown in a class period, students do the activity, one photo of the class's work sent, as labelled by the export. Round 4 listening showed this labelling is too strict, so report the listened figure alongside it.
   - Teacher, from v2.3: the same three steps, scored on meaning by the post-call rubric. "Photo or video" counts; agreeing without stating a step is **agreed_only**, not partial; **wrong** only for an incorrect action. **Compare with round 4 rescored, not with the export figure.**
 - **Agreed to act:** contacts who said yes to the commitment question ÷ contacts dialled.
+  - Parent, up to v2.9: agreed to give the phone and remind.
+  - Parent, from v2.9.2: agreed to give the phone and show the video today. Close enough to compare loosely.
   - Teacher, up to v2.2-opt: agreed to show the next video.
   - Teacher, from v2.3: agreed to send the photo; "will show the video" only counts as unclear. **Not comparable with earlier rounds.**
 - **Technical breaks:** answered calls ended by an agent or platform fault (silence end, hold end, timeout) ÷ answered calls. Pass mark under 10%.
 
 ## Open items
 
-Parent:
-- Post-call fields missing from the 11 Nov export. Restore them before parent round 4.
-- Someone to follow up TEAM, UNKNOWN and distress promises (parent-v2.8 and v2.9).
-- Retries: set to 3 hours apart or the next evening.
+Parent, from round 4:
+- Opt-out: one parent asked not to be called again (round 4 export row 192). Remove the number from every future list, and agree who maintains the opt-out list.
+- Retry the 72 unanswered round 4 numbers (29 busy, 43 no answer) in the 7:00 to 8:30 PM window; report the retry separately.
+- Find out why 63 calls ran at 9:35 PM at concurrency about 20, and lock the campaign to 7:00 to 8:30 PM.
+- Turn off the VocalLabs idle check ("still on the call?"), or raise it above 10 s.
+- Post-call fields: drop the old duplicates, turn off `Callback Required`, add `wrong_frame`, End Reason and Identity Confirmed; check `Unhandled Topics` and `success_metric` work.
+- Upload list: apply the name fixes and remove placeholder rows before round 5.
+- Listen to the 7 calls that ended at the awareness question (rows 18, 52, 108, 113, 118, 125, 178) before building v2.9.3.
+- Test calls for another adult, a child and a hold: the agent broke existing rules in round 4.
+
+Parent, resolved:
+- Post-call fields missing from the 11 Nov export: present in the 24 Nov export.
+- Team-contact promises: removed in v2.9.2, which points parents to the child's teacher instead.
 
 Teacher, before round 5:
 - Retries: round 4 ran with retries off. Set busy and no-answer to retry at 2 to 3 PM, and answered calls to "Retry Eligible equals yes". Check a test export shows unanswered calls as Rescheduled.

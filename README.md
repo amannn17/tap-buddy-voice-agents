@@ -16,9 +16,9 @@ The full write-up is in [`docs/case-study.md`](docs/case-study.md).
 | | |
 | --- | --- |
 | Agents | Parent awareness, teacher awareness |
-| Campaign rounds | 3 parent rounds and 3 valid teacher rounds; parent round 4 and teacher round 5 planned |
-| Contacts dialled | 399 parents and 400 teachers (886 call attempts) |
-| Prompt versions | 6 tracked across two agents |
+| Campaign rounds | 4 parent rounds and 3 valid teacher rounds; parent round 5 and teacher round 5 planned |
+| Contacts dialled | 599 parents and 400 teachers (1,086 call attempts) |
+| Prompt versions | 7 tracked across two agents |
 | Language | Hindi (Devanagari) with common English words; English fallback |
 
 Teacher round 2 (1 to 2 Nov) ran the parent agent by mistake, so its results aren't counted. Round numbers follow the [CHANGELOG](CHANGELOG.md).
@@ -44,14 +44,16 @@ Round 1 (19 Oct) broke in ways that set the brief for everything after it:
 
 ## Results so far
 
-| Measure | Parents R1 | Parents R2 (v2.4) | Parents R3 (v2.8) | Teachers R1 | Teachers R3 (v2.2-opt) | Teachers R4 (v2.2-opt) |
-| --- | --- | --- | --- | --- | --- | --- |
-| Answer rate | 69% | 73% | 62% (49.5% first attempt) | 61% | 50% | 62.5% |
-| Ended within 10 s, of answered | 26% | 8% | 10% | 20% | 22% | 25% |
-| Listened through to the teach-back | not measured | 24 of 100 | 44 of 200 | not measured | 11 of 100 | 40 of 200 |
-| Accurate teach-back | not measured | 0 of 24 | 0 of 44 | not measured | 2 of 11 | 8 of 40 after listening (4 in the export) |
+| Measure | Parents R1 | Parents R2 (v2.4) | Parents R3 (v2.8) | Parents R4 (v2.9.2) | Teachers R1 | Teachers R3 (v2.2-opt) | Teachers R4 (v2.2-opt) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Answer rate | 69% | 73% | 62% (49.5% first attempt) | 64% (first attempt) | 61% | 50% | 62.5% |
+| Ended within 10 s, of answered | 26% | 8% | 10% | 4.7% | 20% | 22% | 25% |
+| Listened through to the teach-back | not measured | 24 of 100 | 44 of 200 | 68 of 200 | not measured | 11 of 100 | 40 of 200 |
+| Accurate teach-back | not measured | 0 of 24 | 0 of 44 | 29 of 68 (new definition) | not measured | 2 of 11 | 8 of 40 after listening (4 in the export) |
 
 Among answered parent calls, hang-ups in the first 10 s fell from 26% to 8% after round 1, when the opening was rewritten and calls moved from noon to the evening. Technical breaks fell to about 5% of answered calls in round 2. Round 3 showed where the remaining loss sits: 46% of real people were lost at the opening and identity question, and 17 of 62 during a 45-second explanation.
+
+Parent round 4 (24 Nov) ran parent-v2.9.2, which names the school first and says "automated call" only after the awareness question. Hang-ups at 11 to 20 s fell from 24% to 6% of answered calls, calls reaching the commitment rose from 29% to 45%, and 22% of contacts agreed to show the video, at 8.9 credits per agreement (12 in round 3). The new teach-back on the parent's own action was accurate for 29 of 68 parents asked. The answer rate (64%, before any retry) is still short of the 75% goal.
 
 Teacher round 4 (18 Nov) ran the same prompt as round 3 at 11 AM on a new list. Answers rose from 50% to 62.5% and agreement tripled from 5% to 15%, but a quarter of answered teachers still hung up within 10 s. Listening showed the export's teach-back scoring was too strict: all 4 checked "wrong" answers were accurate.
 
@@ -86,7 +88,7 @@ None of this yet measures weekly submissions. That needs a randomised comparison
 | [`docs/`](docs/) | The case study (`images/` and `call-flows/` are placeholders for diagrams) |
 | [`CHANGELOG.md`](CHANGELOG.md) | Which prompt version ran in which round |
 
-Start with [`prompts/parent/parent-v2.9.md`](prompts/parent/parent-v2.9.md) and the [parent round 3 report](claude-reports/2026-11-11_parent_round3_parent-v2.8.md), or for teachers, [`prompts/teacher/teacher-v2.3.md`](prompts/teacher/teacher-v2.3.md) and the [teacher round 4 report](claude-reports/2026-11-18_teacher_round4_teacher-v2.2-opt.md).
+Start with [`prompts/parent/parent-v2.9.2.md`](prompts/parent/parent-v2.9.2.md) and the [parent round 4 report](claude-reports/2026-11-24_parent_round4_parent-v2.9.2.md), or for teachers, [`prompts/teacher/teacher-v2.3.md`](prompts/teacher/teacher-v2.3.md) and the [teacher round 4 report](claude-reports/2026-11-18_teacher_round4_teacher-v2.2-opt.md).
 
 ## How I used Claude
 
