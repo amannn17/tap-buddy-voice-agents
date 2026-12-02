@@ -5,7 +5,7 @@ Last updated: 19 Nov 2026
 ## Designing for the first 20 seconds: voice AI for school parents in India
 
 
-**Subtitle:** How I took Tap Buddy's outbound calling from a broken first pilot to a measured, versioned conversation system: 886 call attempts across six campaigns, six tracked prompt versions across two agents, and a funnel that shows exactly where each listener drops off.
+**How I took Tap Buddy's outbound calling from a broken first pilot to a measured, versioned conversation system: 886 call attempts across six campaigns, six tracked prompt versions across two agents, and a funnel that shows exactly where each listener drops off.**
 
 | At a glance |  |
 | --- | --- |
